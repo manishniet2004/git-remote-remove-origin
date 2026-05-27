@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
-import { ShieldAlert, Leaf, Factory, Building2, RefreshCw, CheckCircle, AlertTriangle, Clock, Search, ExternalLink } from 'lucide-react';
+import { Leaf, Factory, Building2, RefreshCw, CheckCircle, AlertTriangle, Clock } from 'lucide-react';
 
 const COLORS = ['#10B981', '#3B82F6', '#EF4444'];
+
+// Production API URL mapping directly to your live Render backend web service
+const API_BASE_URL = 'https://git-remote-remove-origin.onrender.com';
 
 export default function App() {
   const [analyticsData, setAnalyticsData] = useState([]);
@@ -51,7 +54,7 @@ export default function App() {
   const fetchMetrics = async () => {
     try {
       setLoading(true);
-      const response = await fetch('http://127.0.0.1:8000/api/emissions/analytics/?tenant_code=BESG001');
+      const response = await fetch(`${API_BASE_URL}/api/emissions/analytics/?tenant_code=BESG001`);
       if (!response.ok) throw new Error('Failed to capture API payload');
       const data = await response.json();
       setAnalyticsData(data.summary || []);
@@ -209,7 +212,7 @@ export default function App() {
         </div>
       </div>
 
-      {/* NEW: Analyst Compliance Audit & Sign-off Work-Table View */}
+      {/* Analyst Compliance Audit & Sign-off Work-Table View */}
       <div className="rounded-xl bg-white shadow-sm border border-slate-200/60 overflow-hidden">
         <div className="p-5 border-b border-slate-100 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between bg-slate-50/70">
           <div>
